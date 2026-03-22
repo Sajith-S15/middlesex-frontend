@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  App shell — aligned with Captain Command Centre:
+  cool slate gradient, subtle emerald + indigo light-wells, fixed attachment for depth.
+*/
+:root {
+  --foreground-rgb: 15, 23, 42;
+  --background-start: 248, 250, 252;
+  --background-via: 248, 250, 252;
+  --background-end: 241, 245, 249;
+  --surface: 255, 255, 255;
+  --surface-muted: 248, 250, 252;
+  --border-subtle: 226, 232, 240;
+  --accent-primary: 5, 150, 105;
+  --accent-ai: 79, 70, 229;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground-rgb: 248, 250, 252;
+    --background-start: 2, 6, 23;
+    --background-via: 2, 6, 23;
+    --background-end: 15, 23, 42;
+    --surface: 30, 41, 59;
+    --surface-muted: 15, 23, 42;
+    --border-subtle: 51, 65, 85;
+    --accent-primary: 52, 211, 153;
+    --accent-ai: 129, 140, 248;
+  }
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background-color: rgb(var(--background-start));
+  background-image:
+    radial-gradient(ellipse 120% 70% at 50% -20%, rgba(16, 185, 129, 0.09), transparent 55%),
+    radial-gradient(ellipse 90% 50% at 100% 0%, rgba(79, 70, 229, 0.06), transparent 52%),
+    radial-gradient(ellipse 70% 40% at 0% 20%, rgba(16, 185, 129, 0.04), transparent 50%),
+    linear-gradient(
+      to bottom,
+      rgb(var(--background-start)),
+      rgb(var(--background-via)),
+      rgb(var(--background-end))
+    );
+  background-attachment: fixed;
+}
+
+@layer components {
+  /* Shared premium card surface - matches Captain sections */
+  .surface-card {
+    @apply rounded-2xl border border-slate-200/80 dark:border-slate-700/60 bg-white dark:bg-slate-800/80 shadow-sm;
+  }
+
+  .surface-glass-header {
+    @apply border-b border-slate-200/80 dark:border-slate-700/60 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md;
+  }
+}
